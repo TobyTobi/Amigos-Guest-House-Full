@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check dates and cost | Amigos Guest House</title><meta name="description" content="Pick dates, see the cost and send a booking request."><meta name="robots" content="noindex"><meta name="theme-color" content="#1C2116">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Red+Hat+Text:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css"><script src="script.js" defer></script></head>
+<body data-wa="2348141352464">
+<p class="demo-bar">Demo site made for Amigos Guest House. Rates and details are samples to confirm with you.</p>
+<header class="top"><div class="wrap"><a class="mark" href="index.html">AMIGOS<small>Guest House, Agbowo UI</small></a>
+<nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="rooms.html">Rooms</a></li><li><a href="guide.html">Arrival guide</a></li><li><a class="btn btn-gold" href="book.html">Book a room</a></li></ul></nav></div></header>
+<main><section><div class="wrap split"><div><h1>Check dates and cost</h1><p>Your folio fills in as you type. Send it and the front desk confirms your room on WhatsApp. Payment is by bank transfer after they confirm.</p>
+<form data-wa="Hello Amigos, I want to book a room.">
+<div><label for="r">Room</label><select id="r" name="Room" required><option value="">Choose a room</option><option value="Single room" data-rate="15000">Single room, &#8358;15,000 a night</option><option value="Double room" data-rate="20000">Double room, &#8358;20,000 a night</option><option value="Family room" data-rate="30000">Family room, &#8358;30,000 a night</option></select></div>
+<div class="two"><div><label for="ci">Check-in</label><input id="ci" name="Check-in" type="date" required></div><div><label for="co">Check-out</label><input id="co" name="Check-out" type="date" required></div></div>
+<div class="two"><div><label for="g">Guests</label><input id="g" name="Guests" type="number" inputmode="numeric" min="1" max="4" value="1" required></div><div><label for="at">Arrival time</label><input id="at" name="Arrival time" type="time"></div></div>
+<div class="two"><div><label for="n">Your name</label><input id="n" name="Name" required autocomplete="name"></div><div><label for="p">Phone</label><input id="p" name="Phone" type="tel" inputmode="tel" required autocomplete="tel"></div></div>
+<button class="btn btn-gold" type="submit">Send booking request</button><p class="status" role="status" aria-live="polite"></p></form></div>
+<div><div class="folio" aria-live="polite"><p class="head">AMIGOS</p><p class="sub">Guest folio, 6 Fadeyi Street</p><dl>
+<div><dt>Room</dt><dd data-f="room">Not chosen</dd></div><div><dt>Check-in</dt><dd data-f="in">-</dd></div><div><dt>Check-out</dt><dd data-f="out">-</dd></div>
+<div><dt>Nights</dt><dd data-f="nights">-</dd></div><div><dt>Rate</dt><dd data-f="rate">-</dd></div><div><dt>Guests</dt><dd data-f="guests">1</dd></div></dl>
+<p class="sum"><span>Total</span><span data-f="total">&#8358;0</span></p><p class="note">Sample rates. The front desk confirms the final amount.</p></div>
+<svg class="tear" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h120v2l-5 10-5-10-5 10-5-10-5 10-5-10-5 10-5-10-5 10-5-10-5 10-5-10-5 10-5-10-5 10-5-10-5 10-5-10-5 10-5-10-5 10-5-10-5 10-5-10-5 10-5-10-5 10-5-10-5 10-5-10Z" fill="currentColor"/></svg></div>
+</div></section></main>
+<footer class="foot"><div class="wrap">
+<svg class="lamp" viewBox="0 0 72 90" aria-hidden="true"><rect width="72" height="90" fill="#4A5233"/><rect x="12" y="12" width="48" height="60" fill="#F5B95F"/><path d="M36 12v60M12 42h48" stroke="#4A5233" stroke-width="4"/></svg>
+<div><p>Front desk, day and night</p><a class="tel" href="tel:+2348141352464">0814 135 2464</a><p>6 Fadeyi Street, Agbowo UI, off Akintoba Street, Ibadan</p></div>
+<div><ul><li><a href="https://wa.me/2348141352464" rel="noopener">WhatsApp the front desk</a></li><li><a href="https://www.facebook.com/AmigosGuestHouseIbadan/" rel="noopener">Facebook</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Fadeyi+Street+Agbowo+Ibadan" rel="noopener">Directions</a></li></ul></div>
+</div></footer></body></html>

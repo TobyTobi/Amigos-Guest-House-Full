@@ -1,0 +1,137 @@
+/* Amigos Guest House. Concept: the house at night, every lit window a room, and a printed folio for the booking.
+   Colours: logo black and gold, olive from the building. Contrast ratios are calculated. */
+:root {
+  --night: #1C2116;        /* ground */
+  --wall: #4A5233;         /* building olive, decoration */
+  --wall-dark: #2C3220;    /* raised surface */
+  --gold: #F5B95F;         /* 9.4 on night, night text on gold 9.4 */
+  --gold-hover: #F8CC86;
+  --text: #F6F2EA;         /* 15.4 on night */
+  --soft: #CFC8B8;         /* 10.5 on night, 8.2 on wall-dark */
+  --paper: #FFFFFF;
+  --ink: #161616;          /* 18.1 on paper */
+  --ink-soft: #4D4943;     /* 9.0 on paper */
+  --danger: #FFB3B3;
+  --display: "Marcellus", "Trajan Pro", Georgia, serif;
+  --body: "Red Hat Text", system-ui, sans-serif;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--night); color: var(--text); font: 400 1.0625rem/1.55 var(--body); -webkit-text-size-adjust: 100%; }
+::selection { background: var(--gold); color: var(--night); }
+svg { display: block; max-width: 100%; }
+a { color: var(--gold); text-underline-offset: 4px; }
+a:hover { color: var(--gold-hover); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; margin: 0 0 var(--s4); text-wrap: balance; }
+h1 { font-size: clamp(2.375rem, 1.3rem + 4.2vw, 4.25rem); }
+h2 { font-size: clamp(1.875rem, 1.3rem + 2.2vw, 2.875rem); }
+h3 { font-size: 1.5rem; }
+p { margin: 0 0 var(--s4); max-width: 60ch; text-wrap: pretty; }
+.wrap { width: min(100% - 32px, 1180px); margin-inline: auto; }
+/* The highlight idea: a phrase lit like a window, gold on a dark pane. */
+.lit { color: var(--gold); }
+
+.demo-bar { margin: 0; max-width: none; padding: var(--s2) var(--s4); text-align: center; font-size: 0.9375rem; background: #000000; color: var(--soft); }
+
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s5); padding: var(--s4) 0; }
+.mark { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.12em; color: var(--text); text-decoration: none; }
+.mark small { display: block; font-family: var(--body); font-size: 0.875rem; letter-spacing: 0.02em; color: var(--soft); }
+.top nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s5); list-style: none; margin: 0; padding: 0; }
+.top nav a:not(.btn) { display: inline-block; padding: var(--s3) 0; color: var(--text); text-decoration: none; }
+.top nav a:not(.btn):hover, .top nav a[aria-current="page"] { color: var(--gold); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: var(--s3) var(--s5); border-radius: 2px; font: 700 1rem var(--body); text-decoration: none; cursor: pointer; border: 2px solid var(--gold); transition: background-color 200ms ease, color 200ms ease; }
+.btn-gold { background: var(--gold); color: var(--night); }
+.btn-gold:hover { background: var(--gold-hover); border-color: var(--gold-hover); color: var(--night); }
+.btn-line { background: transparent; color: var(--text); }
+.btn-line:hover { background: var(--wall-dark); color: var(--text); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s5); }
+
+/* Hero: copy over the night sky, the house along the bottom edge. */
+.hero { padding-top: var(--s7); }
+.hero-copy { max-width: 760px; }
+.hero-copy p { font-size: 1.1875rem; color: var(--soft); }
+.facade { width: 100%; height: auto; margin-top: var(--s6); }
+.facade .on { fill: var(--gold); }
+@media (prefers-reduced-motion: no-preference) {
+  .facade .flick { animation: lamp 400ms ease-out 900ms both; }
+  @keyframes lamp { from { fill: #3A4129; } to { fill: var(--gold); } }
+}
+
+section { padding: var(--s8) 0; }
+.band { background: var(--wall-dark); }
+
+/* Rooms as windows: the width of each window follows the size of the room. */
+.windows { display: grid; gap: var(--s5); align-items: end; margin-top: var(--s6); }
+@media (min-width: 900px) { .windows { grid-template-columns: 2fr 3fr 4fr; } }
+.window { background: #000000; padding: 10px; border: 2px solid var(--wall); }
+.pane { background: var(--gold); color: var(--night); padding: var(--s5); display: grid; gap: var(--s2); min-height: 240px; align-content: end; }
+.window:nth-child(2) .pane { min-height: 300px; }
+.window:nth-child(3) .pane { min-height: 360px; }
+.pane h3 { margin: 0; }
+.pane p { margin: 0; color: var(--night); }
+.pane .rate { font-family: var(--display); font-size: 2rem; line-height: 1; }
+.pane .rate small { font-family: var(--body); font-size: 1rem; }
+.pane a { color: var(--night); font-weight: 700; }
+.sill { height: 10px; background: var(--wall); margin: 0 -14px; }
+
+.facts { display: grid; gap: var(--s5); margin-top: var(--s6); }
+@media (min-width: 760px) { .facts { grid-template-columns: repeat(3, 1fr); } }
+.facts div { padding-top: var(--s4); }
+.facts h3 { color: var(--gold); font-size: 1.25rem; margin-bottom: var(--s2); }
+.facts p { color: var(--soft); margin: 0; }
+
+.split { display: grid; gap: var(--s7); align-items: start; }
+@media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; } }
+
+.times { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); margin: var(--s5) 0; }
+.times p { margin: 0; color: var(--soft); }
+.times strong { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 1.4rem + 2vw, 3rem); color: var(--gold); line-height: 1.1; }
+
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: var(--s3) var(--s2); border-bottom: 1px solid #5B6344; }
+th { color: var(--soft); font-weight: 700; }
+.table-scroll { overflow-x: auto; }
+
+ol.route { padding-left: 1.4em; margin: 0; }
+ol.route li { margin-bottom: var(--s3); padding-left: var(--s2); }
+ol.route li::marker { font-family: var(--display); color: var(--gold); }
+
+form { display: grid; gap: var(--s4); }
+label { display: block; font-weight: 700; margin-bottom: var(--s1); }
+input, select, textarea { width: 100%; min-height: 48px; padding: var(--s3); font: inherit; color: var(--text); background: var(--wall-dark); border: 1px solid #8C9473; border-radius: 2px; }
+input::-webkit-calendar-picker-indicator { filter: invert(1); }
+textarea { min-height: 110px; resize: vertical; }
+.two { display: grid; gap: var(--s4); }
+@media (min-width: 560px) { .two { grid-template-columns: 1fr 1fr; } }
+.hint { font-size: 0.9375rem; color: var(--soft); margin: var(--s1) 0 0; }
+.status { min-height: 1.5em; font-weight: 700; color: var(--gold); margin: 0; }
+.status.err { color: var(--danger); }
+
+/* Folio: a printed guest receipt that fills in as the form changes. */
+.folio { background: var(--paper); color: var(--ink); padding: var(--s6) var(--s5) var(--s5); font-variant-numeric: tabular-nums; position: sticky; top: var(--s5); }
+.folio .head { text-align: center; font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.12em; margin: 0; }
+.folio .sub { text-align: center; color: var(--ink-soft); font-size: 0.9375rem; margin: 0 auto var(--s4); }
+.folio dl { margin: 0; }
+.folio dl div { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s2) 0; border-bottom: 1px dashed #8A857C; }
+.folio dt { color: var(--ink-soft); }
+.folio dd { margin: 0; font-weight: 700; text-align: right; }
+.folio .sum { display: flex; justify-content: space-between; align-items: baseline; margin-top: var(--s4); font-family: var(--display); font-size: 1.75rem; }
+.folio .note { color: var(--ink-soft); font-size: 0.9375rem; margin: var(--s3) 0 0; }
+.tear { display: block; width: 100%; height: 12px; color: var(--paper); }
+
+details { padding: var(--s4) 0; border-bottom: 1px solid #5B6344; }
+summary { cursor: pointer; font-weight: 700; padding: var(--s2) 0; }
+details p { color: var(--soft); margin: var(--s2) 0 0; }
+
+.foot { background: #000000; color: var(--soft); padding: var(--s8) 0 var(--s6); }
+.foot .wrap { display: grid; gap: var(--s6); }
+@media (min-width: 760px) { .foot .wrap { grid-template-columns: auto 1fr 1fr; align-items: start; } }
+.foot .lamp { width: 72px; }
+.foot .tel { font-family: var(--display); font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); color: var(--gold); text-decoration: none; }
+.foot p { margin: 0 0 var(--s2); }
+.foot ul { list-style: none; margin: 0; padding: 0; }
+.foot li a { display: inline-block; padding: 10px 0; color: var(--text); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
